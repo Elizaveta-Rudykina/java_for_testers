@@ -4,6 +4,8 @@ package generator;
 import com.beust.jcommander.JCommander;
 import com.beust.jcommander.Parameter;
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
+import common.CommonFunctions;
+import model.ContactData;
 import model.GroupData;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationFeature;
@@ -14,7 +16,12 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+
+import static common.CommonFunctions.randomDayOfMonth;
+import static common.CommonFunctions.randomMonth;
+import static common.CommonFunctions.randomYear;
 import static common.CommonFunctions.randomString;
+import static common.CommonFunctions.randomPath;
 
 public class Generator {
 
@@ -54,27 +61,32 @@ public class Generator {
     }
 
     private void save(Object data) {
-        if(format.equals("json")) {
-            ObjectMapper mapper = JsonMapper.builder() //маппер через builder, чтобы можно было добавить конфигурацию
-                    .enable(SerializationFeature.INDENT_OUTPUT) //конфиг, который делает json более читабельным
-                            .build();
-            String json = mapper.writeValueAsString(data); //разные способы, этот - с использованием потоков ввод-выв
-            try(FileWriter writer = new FileWriter(output)) {
-                writer.write(json);
-            } catch (IOException e) {
-                System.err.println("Данные не записаны в файл: " + e.getMessage()); }
-        } else if(format.equals("yaml")) {
-            var mapper = new YAMLMapper();
-            try {
-                mapper.writeValue(new File(output), data); //этот - чисто с использованием jackson, он сам всё делает
-            } catch (IOException e) {
-                System.err.println("Данные не записаны в файл: " + e.getMessage());
+        switch (format) {
+            case "json" -> {
+                ObjectMapper mapper = JsonMapper.builder() //маппер через builder, чтобы можно было добавить конфигурацию
+                        .enable(SerializationFeature.INDENT_OUTPUT) //конфиг, который делает json более читабельным
+                        .build();
+                String json = mapper.writeValueAsString(data); //разные способы, этот - с использованием потоков ввод-выв
+
+                try (FileWriter writer = new FileWriter(output)) {
+                    writer.write(json);
+                } catch (IOException e) {
+                    System.err.println("Данные не записаны в файл: " + e.getMessage());
+                }
             }
-        } else if(format.equals("xml")) { //если использовать xml, то в тесте нужно заменить объект mapper на XmlMapper
-            var mapper = new XmlMapper();
-            mapper.writeValue(new File(output), data);
-        } else{
-            throw new IllegalArgumentException("Unknown format: " + format);
+            case "yaml" -> {
+                var mapper = new YAMLMapper();
+                try {
+                    mapper.writeValue(new File(output), data); //этот - чисто с использованием jackson, он сам всё делает
+                } catch (IOException e) {
+                    System.err.println("Данные не записаны в файл: " + e.getMessage());
+                }
+            }
+            case "xml" -> { //если использовать xml, то в тесте нужно заменить объект mapper на XmlMapper
+                var mapper = new XmlMapper();
+                mapper.writeValue(new File(output), data);
+            }
+            default -> throw new IllegalArgumentException("Unknown format: " + format);
         }
     }
 
@@ -89,6 +101,13 @@ public class Generator {
         return result;
     }
     private Object generateContacts() {
-        return null;
+        var result = new ArrayList<ContactData>();
+        for(int i=0; i<count; i++) {
+            result.add(new ContactData("", randomString(i*3), randomString(i*3), randomString(i*3),
+                    randomPath("src/test/resources/images"), randomString(i*3), randomString(i*3),
+                    randomString(i*3), randomString(i*3), randomDayOfMonth(),
+                    randomMonth(), randomYear(), randomString(i*3)));
+        }
+        return result;
     }
 }

@@ -1,6 +1,5 @@
 package tests;
 
-import common.CommonFunctions;
 import model.GroupData;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -24,15 +23,14 @@ public class GroupCreationTests extends TestBase {
 
     public static List<GroupData> groupProvider() { //должен быть всегда static
         var result = new ArrayList<GroupData>();
-//        for(var name : List.of("", "group name")) { //вложенные циклы, проверяют все возможные варианты
-//            for(var header : List.of("", "group header")) {
-//                for(var footer : List.of("", "group footer")) {
-//                    result.add(new GroupData().withName(name).withHeader(header).withFooter(footer));
-//                }
-//
-//            }
-//        }
+        for(var name : List.of("", "group name")) { //вложенные циклы, проверяют все возможные варианты
+            for(var header : List.of("", "group header")) {
+                for(var footer : List.of("", "group footer")) {
+                    result.add(new GroupData().withName(name).withHeader(header).withFooter(footer));
+                }
 
+            }
+        }
 //        String json = "";
 //        try(BufferedReader reader = new BufferedReader(new FileReader("groups.json"))) {
 //            String line;

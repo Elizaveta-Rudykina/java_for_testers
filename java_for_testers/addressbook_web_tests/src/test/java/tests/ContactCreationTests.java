@@ -1,10 +1,16 @@
 package tests;
 
 import common.CommonFunctions;
-import model.*;
+import model.ContactData;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -16,15 +22,18 @@ public class ContactCreationTests extends TestBase {
         var result = new ArrayList<ContactData>(List.of(
                 new ContactData().withFullName("Eren", "Grigorievich", "Egar"),
                 new ContactData().withFirstAndLastNames("Elisabeth", "Chapman"),
-                new ContactData().withPhoto(randomPath("src/test/resources/images")),
+                new ContactData().withPhoto(CommonFunctions.randomPath("src/test/resources/images")),
                 new ContactData()));
 
-        for(int i=0; i<5; i++) {
-            result.add(new ContactData("", CommonFunctions.randomString(i*3), CommonFunctions.randomString(i*3), CommonFunctions.randomString(i*3),
-                    randomPath("src/test/resources/images"), CommonFunctions.randomString(i*3), CommonFunctions.randomString(i*3),
-                    CommonFunctions.randomString(i*3), CommonFunctions.randomString(i*3), randomDayOfMonth(),
-                    randomMonth(), randomYear(), CommonFunctions.randomString(i*3)));
+        String json = "";
+        try{
+            json = Files.readString(Paths.get("contacts.json"));
+        } catch (IOException e) {
+            System.err.println("Данные не прочитаны из файла contacts.json: " + e.getMessage());
         }
+        ObjectMapper mapper = new ObjectMapper();
+        List<ContactData> value = mapper.readValue(json, new TypeReference<>() {});
+        result.addAll(value);
         return result;
     }
 

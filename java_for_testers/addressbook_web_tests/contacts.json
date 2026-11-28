@@ -1,0 +1,43 @@
+[ {
+  "id" : "",
+  "firstName" : "",
+  "middleName" : "",
+  "lastName" : "",
+  "photo" : "src\\test\\resources\\images\\Eren.png",
+  "address" : "",
+  "mobilePhone" : "",
+  "email" : "",
+  "homepage" : "",
+  "birthDay" : "22",
+  "birthMonth" : "November",
+  "birthYear" : "1983",
+  "group" : ""
+}, {
+  "id" : "",
+  "firstName" : "sla",
+  "middleName" : "dst",
+  "lastName" : "stw",
+  "photo" : "src\\test\\resources\\images\\Eren.png",
+  "address" : "zlx",
+  "mobilePhone" : "jua",
+  "email" : "zxh",
+  "homepage" : "eiz",
+  "birthDay" : "29",
+  "birthMonth" : "April",
+  "birthYear" : "1991",
+  "group" : "pyt"
+}, {
+  "id" : "",
+  "firstName" : "wyosnw",
+  "middleName" : "khnart",
+  "lastName" : "yntedw",
+  "photo" : "src\\test\\resources\\images\\Esdeath.png",
+  "address" : "nxdnya",
+  "mobilePhone" : "xkkzpb",
+  "email" : "qfmyjp",
+  "homepage" : "giwmyj",
+  "birthDay" : "30",
+  "birthMonth" : "January",
+  "birthYear" : "1956",
+  "group" : "nlhwwd"
+} ]
