@@ -84,9 +84,8 @@ public class GroupCreationTests extends TestBase {
         newUiGroups.sort(compareById);
         var bdGroups = new ArrayList<GroupData>();
         for(var bdValue : newGroups) {
-            bdGroups.add(new GroupData().withId(bdValue.id()).withName(bdValue.name()).withHeader("").withFooter(""));
+            bdGroups.add(new GroupData().withId(bdValue.id()).withName(bdValue.name()));
         }
-        bdGroups.sort(compareById);
         Assertions.assertEquals(bdGroups, newUiGroups);
     }
 
