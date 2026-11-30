@@ -21,6 +21,8 @@ public class ApplicationManager {
 
     private Properties properties;
 
+    private JdbcHelper jdbc;
+
     public void init(String browser, Properties properties) {
         this.properties = properties;
         if(driver == null) { //перед каждым тестом проверяется открыт ли браузер, если да, то заново не открываем
@@ -58,6 +60,13 @@ public class ApplicationManager {
             contacts = new ContactHelper(this);
         }
         return contacts;
+    }
+
+    public JdbcHelper jdbc() {
+        if(jdbc == null) {
+            jdbc = new JdbcHelper(this);
+        }
+        return jdbc;
     }
 
     public boolean isElementPresent(By locator) { //метод, который проверяет есть ли на странице такой элемент

@@ -1,5 +1,6 @@
 package tests;
 
+import common.CommonFunctions;
 import model.GroupData;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -57,24 +58,36 @@ public class GroupCreationTests extends TestBase {
         return result;
     }
 
-    /* убрали тесты canCreateGroup, canCreateGroupWithEmptyName и canCreateGroupWithNameOnly,
-      потому что они теперь проверяются в одном тесте canCreateMultipleGroups с использованием разных параметров
-    */
+    public static List<GroupData> singleRandomGroup() {
+        return List.of(new GroupData()
+                .withName(CommonFunctions.randomString(10))
+                .withHeader(CommonFunctions.randomString(20))
+                .withFooter(CommonFunctions.randomString(20)));
+    }
 
     @ParameterizedTest
-    @MethodSource("groupProvider")
+    @MethodSource("singleRandomGroup")
     public void canCreateMultiplyGroups(GroupData group) {
-        List<GroupData> oldGroups = app.groups().getList();
+        List<GroupData> oldGroups = app.jdbc().getGroupList();
         app.groups().createGroup(group);
-        List<GroupData> newGroups = app.groups().getList();
+        List<GroupData> newGroups = app.jdbc().getGroupList();
         Comparator<GroupData> compareById = (o1, o2) -> {
             return Integer.compare(Integer.parseInt(o1.id()), Integer.parseInt(o2.id()));
         };
         newGroups.sort(compareById);
         List<GroupData> expectedList = new ArrayList<>(oldGroups);
-        expectedList.add(group.withId(newGroups.getLast().id()).withHeader("").withFooter(""));
+        expectedList.add(group.withId(newGroups.getLast().id()));
         expectedList.sort(compareById);
         Assertions.assertEquals(expectedList, newGroups);
+
+        var newUiGroups = app.groups().getList(); //проверка на соответсвие списка групп с UI списку из БД
+        newUiGroups.sort(compareById);
+        var bdGroups = new ArrayList<GroupData>();
+        for(var bdValue : newGroups) {
+            bdGroups.add(new GroupData().withId(bdValue.id()).withName(bdValue.name()).withHeader("").withFooter(""));
+        }
+        bdGroups.sort(compareById);
+        Assertions.assertEquals(bdGroups, newUiGroups);
     }
 
     @ParameterizedTest
