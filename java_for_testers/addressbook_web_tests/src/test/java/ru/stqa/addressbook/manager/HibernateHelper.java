@@ -1,10 +1,11 @@
 package ru.stqa.addressbook.manager;
 
+import ru.stqa.addressbook.manager.hbm.ContactRecord;
 import ru.stqa.addressbook.manager.hbm.GroupRecord;
+import ru.stqa.addressbook.model.ContactData;
 import ru.stqa.addressbook.model.GroupData;
 import org.hibernate.SessionFactory;
 import org.hibernate.jpa.HibernatePersistenceConfiguration;
-import ru.stqa.addressbook.tests.TestBase;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,18 +18,27 @@ public class HibernateHelper extends HelperBase {
         super(manager);
         sessionFactory = new HibernatePersistenceConfiguration("addressbook")
                 .managedClass(GroupRecord.class)
-                //.managedClass(Author.class)
-                .jdbcUrl("jdbc:mysql://localhost/addressbook")
+                .managedClass(ContactRecord.class)
+                .jdbcUrl("jdbc:mysql://localhost/addressbook?zeroDateTimeBehavior=CONVERT_TO_NULL")
                 .jdbcCredentials("root", "")
                 .createEntityManagerFactory();
     }
 
+    public void createGroup(GroupData groupData) {
+        sessionFactory.inSession(session -> {
+            session.getTransaction().begin();
+            session.persist(convert(groupData));
+            session.getTransaction().commit();
+        });
+    }
+
+    //ГРУППЫ
     public List<GroupData> getGroupList() {
-        return convertList(sessionFactory.fromSession(session ->
+        return convertGroupList(sessionFactory.fromSession(session ->
                 session.createQuery("from GroupRecord", GroupRecord.class).list()));
     } //используется язык OQL(Object Query Language)
 
-    static List<GroupData> convertList(List<GroupRecord> records) {
+    static List<GroupData> convertGroupList(List<GroupRecord> records) {
         List<GroupData> result = new ArrayList<>();
         for(var record : records) {
             result.add(convert(record));
@@ -52,11 +62,47 @@ public class HibernateHelper extends HelperBase {
                 session.createQuery("select count (*) from GroupRecord", Long.class).getSingleResult());
     }
 
-    public void createGroup(GroupData groupData) {
-        sessionFactory.inSession(session -> {
-                session.getTransaction().begin();
-                session.persist(convert(groupData));
-                session.getTransaction().commit();
-        });
+
+    //КОНТАКТЫ
+    public List<ContactData> getContactList() {
+        return sessionFactory.fromSession(session ->
+                converContactList(session.createQuery("from ContactRecord", ContactRecord.class).list())
+        ); //ковертация внутри сессии, пока сессия открыта и может получить все данные контакта
+    }
+
+    static List<ContactData> converContactList(List<ContactRecord> records) {
+        List<ContactData> result = new ArrayList<>();
+        for(var record : records) {
+            result.add(convert(record));
+        }
+        return result;
+    }
+
+    private static ContactData convert(ContactRecord record) {
+        return new ContactData().withBaseData(
+                String.valueOf(record.id), record.firstname, record.middlename,
+                record.lastname, record.address, record.mobile, record.email, record.homepage,
+                record.bday, record.bmonth, record.byear);
+    }
+
+    private static ContactRecord convert(ContactData data) {
+        var id = data.id();
+        if(id.equals("")) {
+            id = "0";
+        }
+        return new ContactRecord(Integer.parseInt(id), data.firstName(), data.middleName(), data.lastName(),
+                data.address(), data.mobilePhone(), data.email(), data.homepage(),
+                data.birthDay(), data.birthMonth(), data.birthYear());
+    }
+
+    public List<ContactData> getContactsInGroup(GroupData group) {
+        return sessionFactory.fromSession(session ->
+                converContactList(session.find(GroupRecord.class, group.id()).contacts)
+        );
+    }
+
+    public long getContactCount() {
+        return sessionFactory.fromSession(session ->
+                session.createQuery("select count (*) from ContactRecord", Long.class).getSingleResult());
     }
 }

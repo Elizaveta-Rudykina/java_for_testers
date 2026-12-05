@@ -1,7 +1,9 @@
 package ru.stqa.addressbook.manager;
 
+import org.openqa.selenium.support.ui.Select;
 import ru.stqa.addressbook.model.ContactData;
 import org.openqa.selenium.By;
+import ru.stqa.addressbook.model.GroupData;
 
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -16,6 +18,18 @@ public class ContactHelper extends HelperBase {
     public void createContact(ContactData contact) {
         openNewContactPage();
         fillContactForm(contact);
+        submitContactCreation();
+        returnToHomePage();
+    }
+
+    private void selectGroup(GroupData group) {
+        new Select(manager.driver.findElement(By.name("new_group"))).selectByValue(group.id());
+    }
+
+    public void createContact(ContactData contact, GroupData group) {
+        openNewContactPage();
+        fillContactForm(contact);
+        selectGroup(group);
         submitContactCreation();
         returnToHomePage();
     }

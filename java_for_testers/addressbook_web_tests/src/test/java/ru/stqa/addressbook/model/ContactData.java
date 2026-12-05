@@ -21,6 +21,13 @@ public record ContactData(
                 "", "", "", "");
     }
 
+    public ContactData withBaseData(String id, String firstName, String middleName, String lastName,
+                                    String address, String mobilePhone, String email, String homepage, String birthDay,
+                                    String birthMonth, String birthYear) {
+        return new ContactData(id, firstName, middleName, lastName, this.photo,
+                address, mobilePhone, email, homepage, birthDay,
+                birthMonth, birthYear, this.group);
+    }
     public ContactData withId(String id) {
         return new ContactData(id, this.firstName, this.middleName, this.lastName, this.photo,
                 this.address, this.mobilePhone, this.email, this.homepage, this.birthDay,
