@@ -1,12 +1,11 @@
-package generator;
+package ru.stqa.addressbook.generator;
 
 
 import com.beust.jcommander.JCommander;
 import com.beust.jcommander.Parameter;
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
-import common.CommonFunctions;
-import model.ContactData;
-import model.GroupData;
+import ru.stqa.addressbook.model.ContactData;
+import ru.stqa.addressbook.model.GroupData;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
@@ -17,11 +16,11 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import static common.CommonFunctions.randomDayOfMonth;
-import static common.CommonFunctions.randomMonth;
-import static common.CommonFunctions.randomYear;
-import static common.CommonFunctions.randomString;
-import static common.CommonFunctions.randomPath;
+import static ru.stqa.addressbook.common.CommonFunctions.randomDayOfMonth;
+import static ru.stqa.addressbook.common.CommonFunctions.randomMonth;
+import static ru.stqa.addressbook.common.CommonFunctions.randomYear;
+import static ru.stqa.addressbook.common.CommonFunctions.randomString;
+import static ru.stqa.addressbook.common.CommonFunctions.randomPath;
 
 public class Generator {
 

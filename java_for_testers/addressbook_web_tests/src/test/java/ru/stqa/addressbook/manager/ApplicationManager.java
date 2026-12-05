@@ -1,4 +1,4 @@
-package manager;
+package ru.stqa.addressbook.manager;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -22,6 +22,8 @@ public class ApplicationManager {
     private Properties properties;
 
     private JdbcHelper jdbc;
+
+    private HibernateHelper hbm;
 
     public void init(String browser, Properties properties) {
         this.properties = properties;
@@ -67,6 +69,13 @@ public class ApplicationManager {
             jdbc = new JdbcHelper(this);
         }
         return jdbc;
+    }
+
+    public HibernateHelper hbm() {
+        if(hbm == null) {
+            hbm = new HibernateHelper(this);
+        }
+        return hbm;
     }
 
     public boolean isElementPresent(By locator) { //метод, который проверяет есть ли на странице такой элемент

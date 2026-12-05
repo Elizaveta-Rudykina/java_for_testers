@@ -1,6 +1,6 @@
-package manager;
+package ru.stqa.addressbook.manager;
 
-import model.GroupData;
+import ru.stqa.addressbook.model.GroupData;
 
 import java.sql.DriverManager;
 import java.sql.SQLException;
