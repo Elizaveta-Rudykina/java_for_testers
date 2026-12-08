@@ -12,14 +12,16 @@ public class ContactRemovalTests extends TestBase {
 
     @Test
     void canRemoveContact() {
-        if(app.contacts().getCount() == 0) {
-            app.contacts().createContact(new ContactData().withFullName("Eren",
-                    "Grigorievich", "Egar"));
+        if(app.hbm().getContactCount() == 0) {
+            app.hbm().createContact(new ContactData().withBaseData(
+                    "", "Eren", "Grigorievich", "Egar",
+                    "Demon island", "none", "none", "none",
+                    "07", "July", "1990"));
         }
-        List<ContactData> oldContacts = app.contacts().getList();
+        List<ContactData> oldContacts = app.hbm().getContactList();
         int index = new Random().nextInt(oldContacts.size());
         app.contacts().removeContact(oldContacts.get(index));
-        List<ContactData> newContacts = app.contacts().getList();
+        List<ContactData> newContacts = app.hbm().getContactList();
         List<ContactData> expectedList = new ArrayList<>(oldContacts);
         expectedList.remove(index);
         Assertions.assertEquals(expectedList, newContacts);

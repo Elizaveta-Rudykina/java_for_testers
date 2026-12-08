@@ -43,16 +43,18 @@ public class ContactCreationTests extends TestBase {
     @ParameterizedTest
     @MethodSource("contactProvider")
     void canCreateMultiplyContacts(ContactData contact) {
-        List<ContactData> oldContacts = app.contacts().getList();
+        List<ContactData> oldContacts = app.hbm().getContactList();
         app.contacts().createContact(contact);
-        List<ContactData> newContacts = app.contacts().getList();
+        List<ContactData> newContacts = app.hbm().getContactList();
         Comparator <ContactData> compareById = (o1, o2) -> {
             return Integer.compare(Integer.parseInt(o1.id()), Integer.parseInt(o2.id()));
         };
         newContacts.sort(compareById);
         List<ContactData> expectedList = new ArrayList<>(oldContacts);
-        expectedList.add(new ContactData().withId(newContacts.getLast().id()).withFirstAndLastNames(
-                contact.firstName(), contact.lastName()));
+        expectedList.add(new ContactData().withBaseData(
+                newContacts.getLast().id(), contact.firstName(), contact.lastName(), contact.middleName(),
+                contact.address(), contact.mobilePhone(), contact.email(), contact.homepage(),
+                contact.birthDay(), contact.birthMonth(), contact.birthYear()));
         expectedList.sort(compareById);
         Assertions.assertEquals(expectedList, newContacts);
     }

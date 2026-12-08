@@ -24,6 +24,8 @@ public class HibernateHelper extends HelperBase {
                 .createEntityManagerFactory();
     }
 
+
+    //ГРУППЫ
     public void createGroup(GroupData groupData) {
         sessionFactory.inSession(session -> {
             session.getTransaction().begin();
@@ -32,7 +34,6 @@ public class HibernateHelper extends HelperBase {
         });
     }
 
-    //ГРУППЫ
     public List<GroupData> getGroupList() {
         return convertGroupList(sessionFactory.fromSession(session ->
                 session.createQuery("from GroupRecord", GroupRecord.class).list()));
@@ -64,6 +65,14 @@ public class HibernateHelper extends HelperBase {
 
 
     //КОНТАКТЫ
+    public void createContact(ContactData contactData) {
+        sessionFactory.inSession(session -> {
+            session.getTransaction().begin();
+            session.persist(convert(contactData));
+            session.getTransaction().commit();
+        });
+    }
+
     public List<ContactData> getContactList() {
         return sessionFactory.fromSession(session ->
                 converContactList(session.createQuery("from ContactRecord", ContactRecord.class).list())

@@ -11,9 +11,7 @@ public class HelperBase {
     }
 
     protected void openHomePage() {
-        if(!manager.isElementPresent(By.name("searchstring"))){
-            click(By.linkText("home page"));
-        }
+            click(By.linkText("home"));
     }
 
     protected void click(By locator) {

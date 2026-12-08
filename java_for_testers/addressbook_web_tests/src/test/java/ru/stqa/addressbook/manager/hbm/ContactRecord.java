@@ -22,6 +22,15 @@ public class ContactRecord {
     public String bmonth;
     public String byear;
 
+    public String nickname = "";
+    public String company = "";
+    public String title = "";
+    public String home = "";
+    public String work = "";
+    public String fax = "";
+    public String email2 = "";
+    public String email3 = "";
+
     public ContactRecord() {}
 
     public ContactRecord(int id, String firstname, String middlename, String lastname,

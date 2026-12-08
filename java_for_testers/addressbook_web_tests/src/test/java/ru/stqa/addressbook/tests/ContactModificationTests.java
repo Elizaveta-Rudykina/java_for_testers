@@ -13,15 +13,17 @@ public class ContactModificationTests extends TestBase {
 
     @Test
     void canModifyContact() {
-        if(app.contacts().getCount() == 0) {
-            app.contacts().createContact(new ContactData().withFullName("Eren",
-                    "Grigorievich", "Egar"));
+        if(app.hbm().getContactCount() == 0) {
+            app.hbm().createContact(new ContactData().withBaseData(
+                    "", "Eren", "Grigorievich", "Egar",
+                    "Demon island", "none", "none", "none",
+                    "07", "July", "1990"));
         }
-        List<ContactData> oldContacts = app.contacts().getList();
+        List<ContactData> oldContacts = app.hbm().getContactList();
         int index = new Random().nextInt(oldContacts.size());
         ContactData testData = new ContactData().withFirstAndLastNames("Contact", "Modified");
         app.contacts().modifyContact(oldContacts.get(index), testData);
-        List<ContactData> newContacts = app.contacts().getList();
+        List<ContactData> newContacts = app.hbm().getContactList();
         List<ContactData> expectedList = new ArrayList<>(oldContacts);
         expectedList.set(index, testData.withId(oldContacts.get(index).id()));
         Comparator<ContactData> compareById = (o1, o2) -> {

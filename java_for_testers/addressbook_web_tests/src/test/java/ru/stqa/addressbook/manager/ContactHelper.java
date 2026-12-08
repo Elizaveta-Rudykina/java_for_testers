@@ -22,10 +22,6 @@ public class ContactHelper extends HelperBase {
         returnToHomePage();
     }
 
-    private void selectGroup(GroupData group) {
-        new Select(manager.driver.findElement(By.name("new_group"))).selectByValue(group.id());
-    }
-
     public void createContact(ContactData contact, GroupData group) {
         openNewContactPage();
         fillContactForm(contact);
@@ -64,10 +60,8 @@ public class ContactHelper extends HelperBase {
         dropdownSelect(By.name("new_group"), "new_group", contact.group());
     }
 
-    private void openNewContactPage() {
-        if (!manager.isElementPresent(By.name("submit"))) {
-            click(By.linkText("add new"));
-        }
+    private void selectGroup(GroupData group) {
+        new Select(manager.driver.findElement(By.name("new_group"))).selectByValue(group.id());
     }
 
     public List<ContactData> getList() {
@@ -87,7 +81,7 @@ public class ContactHelper extends HelperBase {
 
     protected void dropdownSelect(By locator, String name, String option) {
         if(option == null || option.isEmpty()) {
-            return;
+            manager.driver.findElement(By.xpath("//select[@name='%s']/option[. = \"%s\"]".formatted(name, "-"))).click();
         }
         click(locator);
         if(!manager.isElementPresent(By.xpath("//select[@name='%s']/option[. = \"%s\"]".formatted(name, option)))) {
@@ -102,6 +96,12 @@ public class ContactHelper extends HelperBase {
             return;
         }
         manager.driver.findElement(By.name("photo")).sendKeys(Paths.get(path).toAbsolutePath().toString());
+    }
+
+    private void openNewContactPage() {
+        if (!manager.isElementPresent(By.name("submit"))) {
+            click(By.linkText("add new"));
+        }
     }
 
     public int getCount() {
