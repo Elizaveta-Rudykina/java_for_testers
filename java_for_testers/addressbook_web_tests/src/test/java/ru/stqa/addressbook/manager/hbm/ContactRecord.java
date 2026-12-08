@@ -18,7 +18,7 @@ public class ContactRecord {
     public String mobile;
     public String email;
     public String homepage;
-    public String bday;
+    public Integer bday;
     public String bmonth;
     public String byear;
 
@@ -35,7 +35,7 @@ public class ContactRecord {
 
     public ContactRecord(int id, String firstname, String middlename, String lastname,
                          String address, String mobile, String email, String homepage,
-                         String bday, String bmonth, String byear) {
+                         Integer bday, String bmonth, String byear) {
         this.id = id;
         this.firstname = firstname;
         this.middlename = middlename;

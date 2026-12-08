@@ -105,7 +105,7 @@ public class Generator {
             result.add(new ContactData("", randomString(i*3), randomString(i*3), randomString(i*3),
                     randomPath("src/test/resources/images"), randomString(i*3), randomString(i*3),
                     randomString(i*3), randomString(i*3), randomDayOfMonth(),
-                    randomMonth(), randomYear(), randomString(i*3)));
+                    randomMonth(), randomYear(), ""));
         }
         return result;
     }

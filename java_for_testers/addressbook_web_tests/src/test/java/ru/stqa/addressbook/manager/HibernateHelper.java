@@ -88,20 +88,22 @@ public class HibernateHelper extends HelperBase {
     }
 
     private static ContactData convert(ContactRecord record) {
+        var bday = (record.bday == 0) ? "" : String.valueOf(record.bday);
+        var bmonth = (record.bmonth.equals("-") ? "" : record.bmonth);
+
         return new ContactData().withBaseData(
                 String.valueOf(record.id), record.firstname, record.middlename,
                 record.lastname, record.address, record.mobile, record.email, record.homepage,
-                record.bday, record.bmonth, record.byear);
+                bday, bmonth, record.byear);
     }
 
     private static ContactRecord convert(ContactData data) {
-        var id = data.id();
-        if(id.equals("")) {
-            id = "0";
-        }
-        return new ContactRecord(Integer.parseInt(id), data.firstName(), data.middleName(), data.lastName(),
+        var id = (data.id().equals("") ? 0 : Integer.parseInt(data.id()));
+        Integer birthDay = (data.birthDay().isEmpty()) ? null : Integer.parseInt(data.birthDay());
+
+        return new ContactRecord(id, data.firstName(), data.middleName(), data.lastName(),
                 data.address(), data.mobilePhone(), data.email(), data.homepage(),
-                data.birthDay(), data.birthMonth(), data.birthYear());
+                birthDay, data.birthMonth(), data.birthYear());
     }
 
     public List<ContactData> getContactsInGroup(GroupData group) {

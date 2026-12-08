@@ -50,9 +50,7 @@ public class GroupHelper extends HelperBase {
     }
 
     public void openGroupsPage() {
-        if (!manager.isElementPresent(By.name("new"))) {
-            click(By.linkText("groups"));
-        }
+        click(By.linkText("groups"));
     }
 
     public List<GroupData> getList() {

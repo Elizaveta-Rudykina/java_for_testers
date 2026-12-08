@@ -17,7 +17,7 @@ public class ContactModificationTests extends TestBase {
             app.hbm().createContact(new ContactData().withBaseData(
                     "", "Eren", "Grigorievich", "Egar",
                     "Demon island", "none", "none", "none",
-                    "07", "July", "1990"));
+                    "7", "July", "1990"));
         }
         List<ContactData> oldContacts = app.hbm().getContactList();
         int index = new Random().nextInt(oldContacts.size());

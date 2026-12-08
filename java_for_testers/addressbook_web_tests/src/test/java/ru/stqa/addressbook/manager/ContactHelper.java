@@ -17,14 +17,14 @@ public class ContactHelper extends HelperBase {
 
     public void createContact(ContactData contact) {
         openNewContactPage();
-        fillContactForm(contact);
+        fillContactForm(contact, true);
         submitContactCreation();
         returnToHomePage();
     }
 
     public void createContact(ContactData contact, GroupData group) {
         openNewContactPage();
-        fillContactForm(contact);
+        fillContactForm(contact, true);
         selectGroup(group);
         submitContactCreation();
         returnToHomePage();
@@ -33,7 +33,7 @@ public class ContactHelper extends HelperBase {
     public void modifyContact(ContactData contact, ContactData modifiedContact) {
         openHomePage();
         initContactModification(contact);
-        fillContactForm(modifiedContact);
+        fillContactForm(modifiedContact, false);
         submitContactModification();
         returnToHomePage();
     }
@@ -45,7 +45,7 @@ public class ContactHelper extends HelperBase {
         returnToHomePage();
     }
 
-    private void fillContactForm(ContactData contact) {
+    private void fillContactForm(ContactData contact, boolean selectGroup) {
         type(By.name("firstname"), contact.firstName());
         type(By.name("middlename"), contact.middleName());
         type(By.name("lastname"), contact.lastName());
@@ -53,11 +53,14 @@ public class ContactHelper extends HelperBase {
         type(By.name("mobile"), contact.mobilePhone());
         type(By.name("email"), contact.email());
         type(By.name("homepage"), contact.homepage());
-        dropdownSelect(By.name("bday"), "bday", contact.birthDay());
-        dropdownSelect(By.name("bmonth"), "bmonth", contact.birthMonth());
+        dropdownSelect("bday", contact.birthDay(), "-");
+        dropdownSelect("bmonth", contact.birthMonth(), "-");
         type(By.name("byear"), contact.birthYear());
         attachPhoto(contact.photo());
-        dropdownSelect(By.name("new_group"), "new_group", contact.group());
+        if(selectGroup) {
+            dropdownSelect("new_group", contact.group(), "[none]");
+        }
+
     }
 
     private void selectGroup(GroupData group) {
@@ -79,13 +82,9 @@ public class ContactHelper extends HelperBase {
         return contacts;
     }
 
-    protected void dropdownSelect(By locator, String name, String option) {
+    protected void dropdownSelect(String name, String option, String empty) {
         if(option == null || option.isEmpty()) {
-            manager.driver.findElement(By.xpath("//select[@name='%s']/option[. = \"%s\"]".formatted(name, "-"))).click();
-        }
-        click(locator);
-        if(!manager.isElementPresent(By.xpath("//select[@name='%s']/option[. = \"%s\"]".formatted(name, option)))) {
-            manager.driver.findElement(By.xpath("//select[@name='new_group']/option[. = '[none]']")).click();
+            manager.driver.findElement(By.xpath("//select[@name='%s']/option[. = \"%s\"]".formatted(name, empty))).click();
         } else {
             manager.driver.findElement(By.xpath("//select[@name='%s']/option[. = \"%s\"]".formatted(name, option))).click();
         }

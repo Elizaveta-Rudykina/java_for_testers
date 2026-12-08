@@ -28,10 +28,23 @@ public class CommonFunctions {
         return months[rnd.nextInt(months.length)];
     }
 
+//    public static String randomPath(String dir) {
+//        var fileNames = new File(dir).list(); //метод list возвращ массив имён файлов в заданной директории
+//        Random rnd = new Random();
+//        int index = rnd.nextInt(fileNames.length);
+//        return Paths.get(dir, fileNames[index]).toString();
+//    }
+
     public static String randomPath(String dir) {
-        var fileNames = new File(dir).list(); //метод list возвращ массив имён файлов в заданной директории
-        Random rnd = new Random();
-        int index = rnd.nextInt(fileNames.length);
+        File folder = new File(dir);
+        String[] fileNames = folder.list();
+        if (fileNames == null) {
+            throw new IllegalArgumentException("randomPath: '" + dir + "' is not a directory (exists=" + folder.exists() + ", isDirectory=" + folder.isDirectory() + ")");
+        }
+        if (fileNames.length == 0) {
+            throw new IllegalArgumentException("randomPath: directory '" + dir + "' is empty");
+        }
+        int index = new Random().nextInt(fileNames.length);
         return Paths.get(dir, fileNames[index]).toString();
     }
 }

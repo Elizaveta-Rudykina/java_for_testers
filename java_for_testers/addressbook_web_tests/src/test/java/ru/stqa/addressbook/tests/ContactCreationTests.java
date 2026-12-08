@@ -52,7 +52,7 @@ public class ContactCreationTests extends TestBase {
         newContacts.sort(compareById);
         List<ContactData> expectedList = new ArrayList<>(oldContacts);
         expectedList.add(new ContactData().withBaseData(
-                newContacts.getLast().id(), contact.firstName(), contact.lastName(), contact.middleName(),
+                newContacts.getLast().id(), contact.firstName(), contact.middleName(), contact.lastName(),
                 contact.address(), contact.mobilePhone(), contact.email(), contact.homepage(),
                 contact.birthDay(), contact.birthMonth(), contact.birthYear()));
         expectedList.sort(compareById);
