@@ -112,8 +112,20 @@ public class HibernateHelper extends HelperBase {
         );
     }
 
+    public List<GroupData> getGroupsWithContacts() {
+        return sessionFactory.fromSession(session ->
+                convertGroupList(session.createQuery("from GroupRecord g where size(g.contacts) > 0", GroupRecord.class).list()));
+    }
+
     public long getContactCount() {
         return sessionFactory.fromSession(session ->
                 session.createQuery("select count (*) from ContactRecord", Long.class).getSingleResult());
+    }
+
+    public boolean isAddressInGroupsEmpty() {
+        return sessionFactory.fromSession(session ->
+                session.createQuery(
+                        "select count(*) from GroupRecord g where size(g.contacts) > 0", Long.class)
+                        .getSingleResult() == 0L);
     }
 }

@@ -45,6 +45,22 @@ public class ContactHelper extends HelperBase {
         returnToHomePage();
     }
 
+    public void removeContact(ContactData contact, GroupData group) {
+        openHomePage();
+        selectGroupWithContacts(group);
+        selectContact(contact);
+        removeContactFromGroup();
+        returnToSelectedGroupPage(group);
+    }
+
+    private void removeContactFromGroup() {
+        click(By.name("remove"));
+    }
+
+    private void selectGroupWithContacts(GroupData group) {
+        new Select(manager.driver.findElement(By.name("group"))).selectByValue(group.id());
+    }
+
     private void fillContactForm(ContactData contact, boolean selectGroup) {
         type(By.name("firstname"), contact.firstName());
         type(By.name("middlename"), contact.middleName());
@@ -130,5 +146,9 @@ public class ContactHelper extends HelperBase {
 
     private void returnToHomePage() {
         click(By.linkText("home page"));
+    }
+
+    private void returnToSelectedGroupPage(GroupData group) {
+        click(By.cssSelector("a[href='./?group=%s']".formatted(group.id())));
     }
 }
