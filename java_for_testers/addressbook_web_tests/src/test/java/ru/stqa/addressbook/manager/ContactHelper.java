@@ -45,20 +45,34 @@ public class ContactHelper extends HelperBase {
         returnToHomePage();
     }
 
-    public void removeContact(ContactData contact, GroupData group) {
+    public void addContactToGroup(ContactData contact, GroupData group) {
+        openHomePage();
+        selectContact(contact);
+        selectGroupForContact(group);
+        addContactToGroup();
+        returnToSelectedGroupPage(group);
+        removeGroupSelection();
+    }
+
+    public void removeContactFromGroup(ContactData contact, GroupData group) {
         openHomePage();
         selectGroupWithContacts(group);
         selectContact(contact);
         removeContactFromGroup();
         returnToSelectedGroupPage(group);
-    }
-
-    private void removeContactFromGroup() {
-        click(By.name("remove"));
+        removeGroupSelection();
     }
 
     private void selectGroupWithContacts(GroupData group) {
         new Select(manager.driver.findElement(By.name("group"))).selectByValue(group.id());
+    }
+
+    private void removeGroupSelection() {
+        new Select(manager.driver.findElement(By.name("group"))).selectByValue("");
+    }
+
+    private void selectGroupForContact(GroupData group) {
+        new Select(manager.driver.findElement(By.name("to_group"))).selectByValue(group.id());
     }
 
     private void fillContactForm(ContactData contact, boolean selectGroup) {
@@ -77,10 +91,6 @@ public class ContactHelper extends HelperBase {
             dropdownSelect("new_group", contact.group(), "[none]");
         }
 
-    }
-
-    private void selectGroup(GroupData group) {
-        new Select(manager.driver.findElement(By.name("new_group"))).selectByValue(group.id());
     }
 
     public List<ContactData> getList() {
@@ -142,6 +152,18 @@ public class ContactHelper extends HelperBase {
 
     private void removeSelectedContact() {
         click(By.name("delete"));
+    }
+
+    private void selectGroup(GroupData group) {
+        new Select(manager.driver.findElement(By.name("new_group"))).selectByValue(group.id());
+    }
+
+    private void addContactToGroup() {
+        click(By.name("add"));
+    }
+
+    private void removeContactFromGroup() {
+        click(By.name("remove"));
     }
 
     private void returnToHomePage() {

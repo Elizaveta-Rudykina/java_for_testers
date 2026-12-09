@@ -88,8 +88,8 @@ public class HibernateHelper extends HelperBase {
     }
 
     private static ContactData convert(ContactRecord record) {
-        var bday = (record.bday == 0) ? "" : String.valueOf(record.bday);
-        var bmonth = (record.bmonth.equals("-") ? "" : record.bmonth);
+        var bday = (record.bday == null || record.bday == 0) ? "" : String.valueOf(record.bday);
+        var bmonth = (record.bmonth == null || record.bmonth.equals("-")) ? "" : record.bmonth;
 
         return new ContactData().withBaseData(
                 String.valueOf(record.id), record.firstname, record.middlename,
@@ -114,7 +114,8 @@ public class HibernateHelper extends HelperBase {
 
     public List<GroupData> getGroupsWithContacts() {
         return sessionFactory.fromSession(session ->
-                convertGroupList(session.createQuery("from GroupRecord g where size(g.contacts) > 0", GroupRecord.class).list()));
+                convertGroupList(session.createQuery("from GroupRecord g where size(g.contacts) > 0",
+                        GroupRecord.class).list()));
     }
 
     public long getContactCount() {
@@ -122,10 +123,23 @@ public class HibernateHelper extends HelperBase {
                 session.createQuery("select count (*) from ContactRecord", Long.class).getSingleResult());
     }
 
+
+    //КОНТАКТЫ В ГРУППАХ
     public boolean isAddressInGroupsEmpty() {
         return sessionFactory.fromSession(session ->
                 session.createQuery(
                         "select count(*) from GroupRecord g where size(g.contacts) > 0", Long.class)
                         .getSingleResult() == 0L);
+    }
+
+    public boolean isContactInGroup(ContactData contact, GroupData group) {
+        Long count = sessionFactory.fromSession(session ->
+                session.createQuery(
+                        "select count(*) from GroupRecord g join g.contacts c "
+                                + "where g.id = :groupId and c.id = :contactId", Long.class)
+                        .setParameter("groupId", group.id())
+                        .setParameter("contactId", contact.id())
+                        .getSingleResult());
+        return count > 0L;
     }
 }

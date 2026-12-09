@@ -27,18 +27,4 @@ public class ContactRemovalTests extends TestBase {
         expectedList.remove(index);
         Assertions.assertEquals(expectedList, newContacts);
     }
-
-    @Test
-    void canRemoveContactFromGroup() {
-        if (app.hbm().isAddressInGroupsEmpty()) {
-            app.hbm().createGroup(new GroupData("", "group name", "group header", "group footer"));
-            app.contacts().createContact(new ContactData().withFirstAndLastNames("Elisabeth", "Chapman"),
-                    app.hbm().getGroupList().getFirst());
-        }
-        var group = app.hbm().getGroupsWithContacts().getFirst();
-        var oldRelated = app.hbm().getContactsInGroup(group);
-        app.contacts().removeContact(oldRelated.getFirst(), group);
-        var newRelated = app.hbm().getContactsInGroup(group);
-        Assertions.assertEquals(oldRelated.size() - 1, newRelated.size());
-    }
 }
