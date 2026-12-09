@@ -15,6 +15,9 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static ru.stqa.addressbook.common.CommonFunctions.randomDayOfMonth;
 import static ru.stqa.addressbook.common.CommonFunctions.randomMonth;
@@ -89,24 +92,21 @@ public class Generator {
         }
     }
 
-    private Object generateGroups() {
-        var result = new ArrayList<GroupData>();
-        for(int i=0; i<count; i++) {
-            result.add(new GroupData()
-                    .withName(randomString(i*10))
-                    .withHeader(randomString(i*10))
-                    .withFooter(randomString(i*10)));
-        }
-        return result;
+    private Object generateData(Supplier<Object> dataSupplier) {
+        return Stream.generate(dataSupplier).limit(count).collect(Collectors.toList());
     }
+
+    private Object generateGroups() {
+        return generateData(() -> new GroupData()
+                .withName(randomString(10))
+                .withHeader(randomString(15))
+                .withFooter(randomString(15)));
+    }
+
     private Object generateContacts() {
-        var result = new ArrayList<ContactData>();
-        for(int i=0; i<count; i++) {
-            result.add(new ContactData("", randomString(i*3), randomString(i*3), randomString(i*3),
-                    randomPath("src/test/resources/images"), randomString(i*3), randomString(i*3),
-                    randomString(i*3), randomString(i*3), randomDayOfMonth(),
-                    randomMonth(), randomYear(), ""));
-        }
-        return result;
+        return generateData(() -> new ContactData("", randomString(10), randomString(10),
+                randomString(10), randomPath("src/test/resources/images"),
+                randomString(10), randomString(10), randomString(10),
+                randomString(10), randomDayOfMonth(), randomMonth(), randomYear(), ""));
     }
 }
