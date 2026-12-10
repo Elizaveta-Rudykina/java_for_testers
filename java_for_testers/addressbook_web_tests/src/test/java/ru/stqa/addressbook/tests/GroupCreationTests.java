@@ -14,7 +14,9 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 
@@ -72,22 +74,20 @@ public class GroupCreationTests extends TestBase {
         List<GroupData> oldGroups = app.hbm().getGroupList();
         app.groups().createGroup(group);
         List<GroupData> newGroups = app.hbm().getGroupList();
-        Comparator<GroupData> compareById = (o1, o2) -> {
-            return Integer.compare(Integer.parseInt(o1.id()), Integer.parseInt(o2.id()));
-        };
-        newGroups.sort(compareById);
         List<GroupData> expectedList = new ArrayList<>(oldGroups);
-        expectedList.add(group.withId(newGroups.getLast().id()));
-        expectedList.sort(compareById);
-        Assertions.assertEquals(expectedList, newGroups);
+        var extraGroup = newGroups.stream()
+                        .filter(g -> ! oldGroups.contains(g))
+                                .toList();
+
+        expectedList.add(group.withId(extraGroup.getFirst().id()));
+        Assertions.assertEquals(Set.copyOf(expectedList), Set.copyOf(newGroups));
 
         var newUiGroups = app.groups().getList(); //проверка на соответсвие списка групп с UI списку из БД
-        newUiGroups.sort(compareById);
         var bdGroups = new ArrayList<GroupData>();
         for(var bdValue : newGroups) {
             bdGroups.add(new GroupData().withId(bdValue.id()).withName(bdValue.name()));
         }
-        Assertions.assertEquals(bdGroups, newUiGroups);
+        Assertions.assertEquals(Set.copyOf(bdGroups), Set.copyOf(newUiGroups));
     }
 
     @ParameterizedTest
