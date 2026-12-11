@@ -14,7 +14,6 @@ import tools.jackson.dataformat.xml.XmlMapper;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -106,7 +105,7 @@ public class Generator {
     private Object generateContacts() {
         return generateData(() -> new ContactData("", randomString(10), randomString(10),
                 randomString(10), randomPath("src/test/resources/images"),
-                randomString(10), randomString(10), randomString(10),
+                randomString(10), "", randomString(10), "", randomString(10),
                 randomString(10), randomDayOfMonth(), randomMonth(), randomYear(), ""));
     }
 }

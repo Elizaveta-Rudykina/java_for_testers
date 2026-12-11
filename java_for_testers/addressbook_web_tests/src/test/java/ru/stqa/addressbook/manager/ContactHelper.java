@@ -173,4 +173,10 @@ public class ContactHelper extends HelperBase {
     private void returnToSelectedGroupPage(GroupData group) {
         click(By.cssSelector("a[href='./?group=%s']".formatted(group.id())));
     }
+
+    public String getPhones(ContactData contact) {
+        openHomePage();
+        return manager.driver.findElement(By.xpath(
+                "//input[@id='%s']/../../td[6]".formatted(contact.id()))).getText();
+    }
 }

@@ -88,18 +88,18 @@ public class HibernateHelper extends HelperBase {
         var bday = (record.bday == null || record.bday == 0) ? "" : String.valueOf(record.bday);
         var bmonth = (record.bmonth == null || record.bmonth.equals("-")) ? "" : record.bmonth;
 
-        return new ContactData().withBaseData(
+        return new ContactData().withRecordData(
                 String.valueOf(record.id), record.firstname, record.middlename,
-                record.lastname, record.address, record.mobile, record.email, record.homepage,
+                record.lastname, record.address, record.home, record.mobile, record.work, record.email, record.homepage,
                 bday, bmonth, record.byear);
     }
 
     private static ContactRecord convert(ContactData data) {
-        var id = (data.id().equals("") ? 0 : Integer.parseInt(data.id()));
+        var id = (data.id().isEmpty() ? 0 : Integer.parseInt(data.id()));
         Integer birthDay = (data.birthDay().isEmpty()) ? null : Integer.parseInt(data.birthDay());
 
         return new ContactRecord(id, data.firstName(), data.middleName(), data.lastName(),
-                data.address(), data.mobilePhone(), data.email(), data.homepage(),
+                data.address(), data.homePhone(), data.mobilePhone(), data.workPhone(), data.email(), data.homepage(),
                 birthDay, data.birthMonth(), data.birthYear());
     }
 
