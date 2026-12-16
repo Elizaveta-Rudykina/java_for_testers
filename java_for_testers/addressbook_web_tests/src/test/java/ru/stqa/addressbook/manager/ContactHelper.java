@@ -176,13 +176,13 @@ public class ContactHelper extends HelperBase {
         click(By.cssSelector("a[href='./?group=%s']".formatted(group.id())));
     }
 
-    public String getPhones(ContactData contact) {
+    public String getPhonesMainPage(ContactData contact) {
         openHomePage();
         return manager.driver.findElement(By.xpath(
                 "//input[@id='%s']/../../td[6]".formatted(contact.id()))).getText();
     }
 
-    public Map<String, String> getPhones() {
+    public Map<String, String> getPhonesMainPage() {
         var result = new HashMap<String, String>();
         var rows = manager.driver.findElements(By.name("entry")); //все строки с контактами
         for(var row : rows) {
@@ -191,5 +191,20 @@ public class ContactHelper extends HelperBase {
             result.put(id, phones);
         }
         return result;
+    }
+
+    public String getPhonesEditPage(ContactData contact) {
+        openHomePage();
+        initContactModification(contact);
+        return manager.driver.findElement(By.name("home")).getAttribute("value")
+                + manager.driver.findElement(By.name("mobile")).getAttribute("value")
+                + manager.driver.findElement(By.name("work")).getAttribute("value");
+    }
+
+    public String getEmailsMainPage(ContactData contact) {
+        return null;
+    }
+
+    public String getEmailsEditPage(ContactData contact) {
     }
 }

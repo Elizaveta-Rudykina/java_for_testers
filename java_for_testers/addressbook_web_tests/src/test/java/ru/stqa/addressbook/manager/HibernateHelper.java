@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 public class HibernateHelper extends HelperBase {
 
-    private SessionFactory sessionFactory;
+    private final SessionFactory sessionFactory;
 
     public HibernateHelper(ApplicationManager manager) {
         super(manager);
@@ -90,8 +90,8 @@ public class HibernateHelper extends HelperBase {
 
         return new ContactData().withRecordData(
                 String.valueOf(record.id), record.firstname, record.middlename,
-                record.lastname, record.address, record.home, record.mobile, record.work, record.email, record.homepage,
-                bday, bmonth, record.byear);
+                record.lastname, record.address, record.home, record.mobile, record.work, record.email,
+                record.email2, record.email3, record.homepage, bday, bmonth, record.byear);
     }
 
     private static ContactRecord convert(ContactData data) {
@@ -99,8 +99,8 @@ public class HibernateHelper extends HelperBase {
         Integer birthDay = (data.birthDay().isEmpty()) ? null : Integer.parseInt(data.birthDay());
 
         return new ContactRecord(id, data.firstName(), data.middleName(), data.lastName(),
-                data.address(), data.homePhone(), data.mobilePhone(), data.workPhone(), data.email(), data.homepage(),
-                birthDay, data.birthMonth(), data.birthYear());
+                data.address(), data.homePhone(), data.mobilePhone(), data.workPhone(), data.email(),
+                data.email2(), data.email3(), data.homepage(), birthDay, data.birthMonth(), data.birthYear());
     }
 
     public List<ContactData> getContactsInGroup(GroupData group) {

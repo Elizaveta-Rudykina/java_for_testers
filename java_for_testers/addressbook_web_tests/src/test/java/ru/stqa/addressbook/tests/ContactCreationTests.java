@@ -46,15 +46,16 @@ public class ContactCreationTests extends TestBase {
         List<ContactData> oldContacts = app.hbm().getContactList();
         app.contacts().createContact(contact);
         List<ContactData> newContacts = app.hbm().getContactList();
-        Comparator <ContactData> compareById = (o1, o2) -> {
+        Comparator<ContactData> compareById = (o1, o2) -> {
             return Integer.compare(Integer.parseInt(o1.id()), Integer.parseInt(o2.id()));
         };
         newContacts.sort(compareById);
         List<ContactData> expectedList = new ArrayList<>(oldContacts);
         expectedList.add(new ContactData().withRecordData(
                 newContacts.getLast().id(), contact.firstName(), contact.middleName(), contact.lastName(),
-                contact.address(), contact.homePhone(), contact.mobilePhone(), contact.workPhone(), contact.email(),
-                contact.homepage(), contact.birthDay(), contact.birthMonth(), contact.birthYear()));
+                contact.address(), contact.homePhone(), contact.mobilePhone(), contact.workPhone(),
+                contact.email(), contact.email2(), contact.email3(), contact.homepage(),
+                contact.birthDay(), contact.birthMonth(), contact.birthYear()));
         expectedList.sort(compareById);
         Assertions.assertEquals(expectedList, newContacts);
     }
