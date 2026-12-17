@@ -57,12 +57,13 @@ public class ContactInfoTests extends TestBase{
                     "none", "07", "July", "1990"));
         }
         var contact = app.hbm().getContactList().getFirst();
-        var mainPhones = app.contacts().getPhonesMainPage(contact)
-                .replace("\n", "");
-
-        var editPhones = app.contacts().getPhonesEditPage(contact)
-                .replaceAll("[\\s()-]", "");
-        Assertions.assertEquals(mainPhones, editPhones);
+        var mainPhones = app.contacts().getPhonesMainPage(contact);
+        var editPhones = app.contacts().getPhonesEditPage(contact);
+        var expected = editPhones.stream()
+                .filter(s -> s != null && !s.isEmpty())
+                .map(s -> s.replaceAll("[\\s()-]", ""))
+                .collect(Collectors.joining("\n"));
+        Assertions.assertEquals(expected, mainPhones);
     }
 
     @Test
@@ -75,11 +76,11 @@ public class ContactInfoTests extends TestBase{
                     "none", "07", "July", "1990"));
         }
         var contact = app.hbm().getContactList().getFirst();
-        var mainEmails = app.contacts().getEmailsMainPage(contact)
-                .replace("\n", "");
-
-        var editEmails = app.contacts().getEmailsEditPage(contact)
-                .replaceAll("[\\s()-]", "");
-        Assertions.assertEquals(mainEmails, editEmails);
+        var mainEmails = app.contacts().getEmailsMainPage(contact);
+        var editEmails = app.contacts().getEmailsEditPage(contact);
+        var expected = editEmails.stream()
+                .filter(s -> s != null && !s.isEmpty())
+                .collect(Collectors.joining("\n"));
+        Assertions.assertEquals(expected, mainEmails);
     }
 }

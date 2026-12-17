@@ -1,5 +1,6 @@
 package ru.stqa.addressbook.manager;
 
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 import ru.stqa.addressbook.model.ContactData;
 import org.openqa.selenium.By;
@@ -10,6 +11,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class ContactHelper extends HelperBase {
 
@@ -193,18 +196,30 @@ public class ContactHelper extends HelperBase {
         return result;
     }
 
-    public String getPhonesEditPage(ContactData contact) {
+    public List<String> getPhonesEditPage(ContactData contact) {
         openHomePage();
         initContactModification(contact);
-        return manager.driver.findElement(By.name("home")).getAttribute("value")
-                + manager.driver.findElement(By.name("mobile")).getAttribute("value")
-                + manager.driver.findElement(By.name("work")).getAttribute("value");
+        return Stream.of("home", "mobile", "work")
+                .map(name -> manager.driver.findElement(By.name(name)).getAttribute("value"))
+                .toList();
     }
 
     public String getEmailsMainPage(ContactData contact) {
-        return null;
+        openHomePage();
+        var emails = manager.driver.findElement(By.xpath(
+                "//input[@id='%s']/../../td[5]".formatted(contact.id())))
+                .findElements(By.tagName("a"));
+        return emails.stream()
+                .map(WebElement::getText)
+                .filter(text -> !text.isEmpty())
+                .collect(Collectors.joining("\n"));
     }
 
-    public String getEmailsEditPage(ContactData contact) {
+    public List<String> getEmailsEditPage(ContactData contact) {
+        openHomePage();
+        initContactModification(contact);
+        return Stream.of("email", "email2", "email3")
+                .map(name -> manager.driver.findElement(By.name(name)).getAttribute("value"))
+                .toList();
     }
 }
