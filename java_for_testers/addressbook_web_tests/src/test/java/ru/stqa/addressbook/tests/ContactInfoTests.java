@@ -83,4 +83,19 @@ public class ContactInfoTests extends TestBase{
                 .collect(Collectors.joining("\n"));
         Assertions.assertEquals(expected, mainEmails);
     }
+
+    @Test
+    void compareAddressOnMainAndEditPages() {
+        if(app.hbm().getContactCount() == 0) {
+            app.hbm().createContact(new ContactData().withRecordData(
+                    "", "Eren", "Grigorievich", "Egar",
+                    "Demon island", "5743752", "none", "6456423",
+                    "egar/eren@eden.com", "","egar3.eren@eden.com",
+                    "none", "07", "July", "1990"));
+        }
+        var contact = app.hbm().getContactList().getFirst();
+        var mainAddress = app.contacts().getAddressMainPage(contact);
+        var editAddress = app.contacts().getAddressEditPage(contact);
+        Assertions.assertEquals(editAddress, mainAddress);
+    }
 }

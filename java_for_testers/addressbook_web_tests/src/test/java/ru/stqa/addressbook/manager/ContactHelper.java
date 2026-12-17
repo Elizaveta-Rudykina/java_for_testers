@@ -222,4 +222,16 @@ public class ContactHelper extends HelperBase {
                 .map(name -> manager.driver.findElement(By.name(name)).getAttribute("value"))
                 .toList();
     }
+
+    public String getAddressMainPage(ContactData contact) {
+        openHomePage();
+        return manager.driver.findElement(By.xpath(
+                "//input[@id='%s']/../../td[4]".formatted(contact.id()))).getText();
+    }
+
+    public String getAddressEditPage(ContactData contact) {
+        openHomePage();
+        initContactModification(contact);
+        return manager.driver.findElement(By.name("address")).getText();
+    }
 }
