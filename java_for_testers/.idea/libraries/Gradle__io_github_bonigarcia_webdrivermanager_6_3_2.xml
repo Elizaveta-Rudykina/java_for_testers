@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: io.github.bonigarcia:webdrivermanager:6.3.2" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="io.github.bonigarcia" artifactId="webdrivermanager" version="6.3.2" baseVersion="6.3.2" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.github.bonigarcia/webdrivermanager/6.3.2/1d837f94b11e087a4b01440b765000dab2894cde/webdrivermanager-6.3.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.github.bonigarcia/webdrivermanager/6.3.2/46efb9f2e1dff123648dcc04985f571486dafd3b/webdrivermanager-6.3.2-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

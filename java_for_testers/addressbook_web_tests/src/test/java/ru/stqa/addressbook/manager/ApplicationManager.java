@@ -77,14 +77,4 @@ public class ApplicationManager {
         }
         return hbm;
     }
-
-    public boolean isElementPresent(By locator) { //метод, который проверяет есть ли на странице такой элемент
-        try{
-            driver.findElement(locator); //ищем элемент по переданному параметру
-            return true; //если нашли
-        } catch(NoSuchElementException exception){
-            return false; //исключение означает, что не нашли
-        }
-    }
-
 }
