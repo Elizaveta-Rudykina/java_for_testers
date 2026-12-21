@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: com.squareup.okhttp3:okhttp-urlconnection:5.5.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="com.squareup.okhttp3" artifactId="okhttp-urlconnection" version="5.5.1" baseVersion="5.5.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.squareup.okhttp3/okhttp-urlconnection/5.5.1/7838708928bb59ee6f06fa7ee4aace05c770d156/okhttp-urlconnection-5.5.1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.squareup.okhttp3/okhttp-urlconnection/5.5.1/81067c91d718f5563a37ca45eaa4cecacc766d75/okhttp-urlconnection-5.5.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

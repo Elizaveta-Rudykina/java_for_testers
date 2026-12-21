@@ -16,6 +16,8 @@ dependencies {
     testImplementation("org.seleniumhq.selenium:selenium-java:4.52.0")
     testImplementation("io.github.bonigarcia:webdrivermanager:6.3.2")
     testImplementation("ch.qos.logback:logback-classic:1.5.18")
+    testImplementation("com.squareup.okhttp3:okhttp:5.5.1")
+    testImplementation("com.squareup.okhttp3:okhttp-urlconnection:5.5.1")
 }
 
 tasks.test {
