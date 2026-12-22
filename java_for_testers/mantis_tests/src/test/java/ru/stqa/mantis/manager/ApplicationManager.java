@@ -21,6 +21,8 @@ public class ApplicationManager {
 
     private JamesCliHelper jamesCliHelper;
 
+    private MailHelper mailHelper;
+
     public void init(String browser, Properties properties) {
         this.browser = browser;
         this.properties = properties;
@@ -63,6 +65,14 @@ public class ApplicationManager {
         }
         return jamesCliHelper;
     }
+
+    public MailHelper mail() {
+        if(mailHelper == null) {
+            mailHelper = new MailHelper(this);
+        }
+        return mailHelper;
+    }
+
 
     public String property(String key) {
         return properties.getProperty(key);
