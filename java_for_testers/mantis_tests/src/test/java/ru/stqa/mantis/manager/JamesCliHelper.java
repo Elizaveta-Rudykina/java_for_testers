@@ -10,7 +10,7 @@ public class JamesCliHelper extends HelperBase{
         super(manager);
     }
 
-    public void addUser(String email, String password) throws IOException, InterruptedException {
+    public void addUser(String email, String password) {
         ProcessBuilder cmd = new ProcessBuilder(
                 "java", "-cp", "james-server-jpa-app.lib/*",
                 "org.apache.james.cli.ServerCmd",
@@ -19,13 +19,19 @@ public class JamesCliHelper extends HelperBase{
                 .directory(Path.of(manager.property("james.workingDir")).toFile())
                 .redirectErrorStream(true);
 
-        Process process = cmd.start();
-        String out;
-        try (var reader = process.inputReader()) {
-            out = reader.readAllAsString();
+        Process process = null;
+        try {
+            process = cmd.start();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-        if (process.waitFor() != 0) {
-            throw new RuntimeException(out);
+        try (var reader = process.inputReader()) {
+            String out = reader.readAllAsString();
+            if (process.waitFor() != 0) {
+                throw new RuntimeException(out);
+            }
+        } catch (IOException | InterruptedException e) {
+            throw new RuntimeException(e);
         }
     }
 }

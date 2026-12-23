@@ -8,9 +8,8 @@ import java.io.IOException;
 public class JamesTests extends TestBase {
 
     @Test
-    void canCreateUser() throws IOException, InterruptedException {
-        app.jamesCli().addUser(
-                "&s@localhost".formatted(CommonFunctions.randomString(8)),
+    void canCreateUser() {
+        app.jamesCli().addUser(String.format("&s@localhost", CommonFunctions.randomString(8)),
                 "password");
     }
 }

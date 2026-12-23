@@ -1,19 +1,23 @@
 package ru.stqa.mantis.tests;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import ru.stqa.mantis.common.CommonFunctions;
+
+import java.time.Duration;
 
 public class UserRegistrationTests extends TestBase{
 
     @Test
-    void canRegisterUser(String username){
+    void canRegisterUser(){
+        var username = CommonFunctions.randomString(8);
         var email = String.format("%s@localhost", username);
-        //Создать адрес на почтовом сервере (JamesHelper)
-        //Заполнить форму создания в браузере
-        //Отправить форму создания
-        //Ждём пока письмо отправится на почту
-        //Получить письмо с почты (MailHelper)
-        //Извлечь ссылку из письма
-        //В браузере пройти по ссылке и завершить регистрацию
-        //Проверка, что пользователь может залогиниться (HttpSessionHelper)
+        app.jamesCli().addUser(email, "password");
+        app.session().signUp(username, email);
+        var messages = app.mail().receive(email, "password", Duration.ofSeconds(10));
+        var url = app.mail().extractUrl(messages);
+        app.session().completeSignup(url, username, "password");
+        app.http().login(username, "password");
+        Assertions.assertTrue(app.http().isLoggedIn());
     }
 }

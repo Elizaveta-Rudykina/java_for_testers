@@ -19,4 +19,35 @@ public class SessionHelper extends HelperBase {
     public boolean isLoggedIn() {
         return isElementPresent(By.cssSelector("span.user-info"));
     }
+
+    public void signUp(String username, String email) {
+        openSignupPage();
+        fillSignupForm(username, email);
+        submitSignup();
+    }
+
+    public void completeSignup(String confirmationUrl, String username, String password) {
+        confirmEmail(confirmationUrl);
+        type(By.name("realname"), username);
+        type(By.name("password"), password);
+        type(By.name("password_confirm"), password);
+        click(By.cssSelector("button[type='submit']"));
+    }
+
+    private void submitSignup() {
+        click(By.cssSelector("input[type='submit']"));
+    }
+
+    private void fillSignupForm(String username, String email) {
+        type(By.name("username"), username);
+        type(By.name("email"), email);
+    }
+
+    private void openSignupPage() {
+        click(By.cssSelector("a[href='signup_page.php']"));
+    }
+
+    private void confirmEmail(String confirmationUrl) {
+        manager.driver().get(confirmationUrl);
+    }
 }

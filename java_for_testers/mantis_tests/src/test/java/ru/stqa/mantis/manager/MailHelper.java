@@ -8,6 +8,8 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MailHelper extends HelperBase {
     
@@ -60,8 +62,6 @@ public class MailHelper extends HelperBase {
         throw new RuntimeException("No mail was received");
     }
 
-
-
     public void drain(String username, String password) {
         var inbox = getInbox(username, password);
         try {
@@ -78,6 +78,17 @@ public class MailHelper extends HelperBase {
             inbox.getStore().close();
         } catch (MessagingException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public String extractUrl(List<MailMessage> messages) {
+        var text = messages.getFirst().content();
+        Pattern pattern = Pattern.compile("http://\\S*"); // \\S - всё, что НЕ пробел, * - моного символов
+        Matcher matcher = pattern.matcher(text);
+        if(matcher.find()){
+            return text.substring(matcher.start(), matcher.end());
+        } else {
+            throw new RuntimeException("No url found");
         }
     }
 }
