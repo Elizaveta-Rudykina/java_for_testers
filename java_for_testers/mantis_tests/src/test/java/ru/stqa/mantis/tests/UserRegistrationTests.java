@@ -12,12 +12,14 @@ public class UserRegistrationTests extends TestBase{
     void canRegisterUser(){
         var username = CommonFunctions.randomString(8);
         var email = String.format("%s@localhost", username);
-        app.jamesCli().addUser(email, "password");
+        var password = "password";
+        //app.jamesCli().addUser(email, password);
+        app.jamesApi().addUser(email, password);
         app.session().signUp(username, email);
-        var messages = app.mail().receive(email, "password", Duration.ofSeconds(10));
+        var messages = app.mail().receive(email, password, Duration.ofSeconds(10));
         var url = app.mail().extractUrl(messages);
-        app.session().completeSignup(url, username, "password");
-        app.http().login(username, "password");
+        app.session().completeSignup(url, username, password);
+        app.http().login(username, password);
         Assertions.assertTrue(app.http().isLoggedIn());
     }
 }
