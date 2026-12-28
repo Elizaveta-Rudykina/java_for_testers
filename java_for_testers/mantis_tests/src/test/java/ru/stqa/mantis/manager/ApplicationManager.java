@@ -25,6 +25,8 @@ public class ApplicationManager {
 
     private JamesApiHelper jamesApiHelper;
 
+    private RestApiHelper restApiHelper;
+
     public void init(String browser, Properties properties) {
         this.browser = browser;
         this.properties = properties;
@@ -82,6 +84,12 @@ public class ApplicationManager {
         return mailHelper;
     }
 
+    public RestApiHelper rest() {
+        if(restApiHelper == null) {
+            restApiHelper = new RestApiHelper(this);
+        }
+        return restApiHelper;
+    }
 
     public String property(String key) {
         return properties.getProperty(key);

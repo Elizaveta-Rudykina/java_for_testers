@@ -13,7 +13,7 @@
 
 package io.swagger.client;
 
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2026-12-27T23:40:55.475+03:00")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:30:40.808+03:00")
 public class Configuration {
     private static ApiClient defaultApiClient = new ApiClient();
 
