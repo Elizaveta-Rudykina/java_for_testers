@@ -5,6 +5,7 @@
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
         <option name="externalProjectPath" value="$PROJECT_DIR$/addressbook_web_tests" />
+        <option name="gradleJvm" value="openjdk-24" />
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/addressbook_web_tests" />
@@ -18,7 +19,6 @@
             <option value="$PROJECT_DIR$/mantis_tests" />
           </set>
         </option>
-        <option name="myGradleHome" value="" />
       </GradleProjectSettings>
       <GradleProjectSettings>
         <option name="delegatedBuild" value="false" />

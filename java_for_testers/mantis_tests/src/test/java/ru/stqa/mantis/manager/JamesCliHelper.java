@@ -25,8 +25,10 @@ public class JamesCliHelper extends HelperBase{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        try (var reader = process.inputReader()) {
-            String out = reader.readAllAsString();
+        try (var reader = process.inputReader();
+             var writer = new java.io.StringWriter()) {
+            reader.transferTo(writer);
+            String out = writer.toString();
             if (process.waitFor() != 0) {
                 throw new RuntimeException(out);
             }

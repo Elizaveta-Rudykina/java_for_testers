@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="25" />
+    <bytecodeTargetLevel target="25">
+      <module name="addressbook_web_tests" target="24" />
+      <module name="addressbook_web_tests.main" target="24" />
+      <module name="addressbook_web_tests.test" target="24" />
+      <module name="mantis_tests" target="24" />
+      <module name="mantis_tests.main" target="24" />
+      <module name="mantis_tests.test" target="24" />
+      <module name="sandbox" target="24" />
+      <module name="sandbox.main" target="24" />
+      <module name="sandbox.test" target="24" />
+    </bytecodeTargetLevel>
   </component>
 </project>
