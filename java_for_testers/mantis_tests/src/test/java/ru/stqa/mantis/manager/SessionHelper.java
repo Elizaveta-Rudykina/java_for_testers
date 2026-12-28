@@ -1,7 +1,6 @@
 package ru.stqa.mantis.manager;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 
 public class SessionHelper extends HelperBase {
 
@@ -20,13 +19,13 @@ public class SessionHelper extends HelperBase {
         return isElementPresent(By.cssSelector("span.user-info"));
     }
 
-    public void signUp(String username, String email) {
+    public void startSignUp(String username, String email) {
         openSignupPage();
         fillSignupForm(username, email);
         submitSignup();
     }
 
-    public void completeSignup(String confirmationUrl, String username, String password) {
+    public void completeSignUp(String confirmationUrl, String username, String password) {
         confirmEmail(confirmationUrl);
         type(By.name("realname"), username);
         type(By.name("password"), password);
