@@ -104,8 +104,8 @@ public class Generator {
 
     private Object generateContacts() {
         return generateData(() -> new ContactData("", randomString(10), randomString(10),
-                randomString(10), randomPath("src/test/resources/images"),
-                randomString(10), "", randomString(10), "", randomString(10),
-                "", "", randomString(10), randomDayOfMonth(), randomMonth(), randomYear(), ""));
+                randomString(10), randomPath("src/test/resources/images"), randomString(10),
+                "", randomString(10), randomString(10), randomString(10), "",
+                randomString(10), randomString(10), randomDayOfMonth(), randomMonth(), randomYear(), ""));
     }
 }

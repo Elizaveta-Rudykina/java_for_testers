@@ -85,8 +85,12 @@ public class ContactHelper extends HelperBase {
         type(By.name("middlename"), contact.middleName());
         type(By.name("lastname"), contact.lastName());
         type(By.name("address"), contact.address());
+        type(By.name("home"), contact.homePhone());
         type(By.name("mobile"), contact.mobilePhone());
+        type(By.name("work"), contact.workPhone());
         type(By.name("email"), contact.email());
+        type(By.name("email2"), contact.email2());
+        type(By.name("email3"), contact.email3());
         type(By.name("homepage"), contact.homepage());
         dropdownSelect("bday", contact.birthDay(), "-");
         dropdownSelect("bmonth", contact.birthMonth(), "-");
@@ -129,7 +133,7 @@ public class ContactHelper extends HelperBase {
     }
 
     private void openNewContactPage() {
-        if (!manager.isElementPresent(By.name("submit"))) {
+        if (!isElementPresent(By.name("submit"))) {
             click(By.linkText("add new"));
         }
     }
