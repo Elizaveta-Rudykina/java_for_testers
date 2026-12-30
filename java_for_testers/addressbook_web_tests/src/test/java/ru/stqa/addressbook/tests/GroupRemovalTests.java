@@ -1,5 +1,6 @@
 package ru.stqa.addressbook.tests;
 
+import io.qameta.allure.Allure;
 import ru.stqa.addressbook.manager.HibernateHelper;
 import ru.stqa.addressbook.model.GroupData;
 import org.junit.jupiter.api.Assertions;
@@ -14,16 +15,22 @@ public class GroupRemovalTests extends TestBase {
 
   @Test
   public void canRemoveGroup() {
-    if (app.hbm().getGroupCount() == 0) {
-      app.hbm().createGroup(new GroupData("", "group name", "group header", "group footer"));
-    }
+    Allure.step("Checking precondition", step -> {
+      if (app.hbm().getGroupCount() == 0) {
+          app.hbm().createGroup(new GroupData("", "group name", "group header", "group footer"));
+      }
+    });
+
     List<GroupData> oldGroups = app.hbm().getGroupList();
     int index = new Random().nextInt(oldGroups.size());
     app.groups().removeGroup(oldGroups.get(index));
     List<GroupData> newGroups = app.hbm().getGroupList();
     List<GroupData> expectedList = new ArrayList<>(oldGroups);
     expectedList.remove(index);
-    Assertions.assertEquals(expectedList, newGroups);
+
+    Allure.step("Validating result", step -> {
+      Assertions.assertEquals(expectedList, newGroups);
+    });
   }
 
   @Test

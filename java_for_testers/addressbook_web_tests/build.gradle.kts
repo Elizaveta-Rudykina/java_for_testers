@@ -9,6 +9,15 @@ repositories {
     mavenCentral()
 }
 
+val allureVersion = "2.29.0"
+val aspectJVersion = "1.9.27"
+
+val agent by configurations.creating {
+    isCanBeResolved = true
+    isCanBeConsumed = true
+}
+
+
 dependencies {
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -20,15 +29,22 @@ dependencies {
     implementation("tools.jackson.dataformat:jackson-dataformat-xml:3.1.1")
     implementation("com.mysql:mysql-connector-j:26.10.0")
     implementation("org.hibernate.orm:hibernate-core:7.4.17.Final")
+
+    agent("org.aspectj:aspectjweaver:$aspectJVersion")
+
+    testImplementation(platform("io.qameta.allure:allure-bom:$allureVersion"))
+    testImplementation("io.qameta.allure:allure-junit5")
 }
 
 tasks.test {
     useJUnitPlatform()
-    if(project.hasProperty("browser")) {
-        systemProperty("browser", project.property("browser"));
+
+    providers.gradleProperty("browser").orNull?.let {
+        systemProperty("browser", it)
+    }
+    providers.gradleProperty("target").orNull?.let {
+        systemProperty("target", it)
     }
 
-    if(project.hasProperty("target")) {
-        systemProperty("target", project.property("target"));
-    }
+    jvmArgs("-javaagent:${agent.singleFile}")
 }
